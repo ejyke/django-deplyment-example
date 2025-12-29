@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+{% extends "user_app/base.html" %}
+{% load static %}
+{% block content %}
+    <div class="jumbotron">
+        {% if registered %}
+            <h2>Registration Successful!</h2>
+            <p>You can now <a href="{% url 'user_app:user_login' %}">login</a>.</p>
+        {% else %}
+            <h2>Register Here</h2>
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                {{ user_form.as_p }}
+                {{ profile_form.as_p }}
+                <button type="submit" class="btn btn-primary">Register</button>
+            </form>
+        {% endif %}
+    </div>
+{% endblock content %}
